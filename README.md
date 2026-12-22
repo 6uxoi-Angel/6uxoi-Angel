@@ -1,4 +1,5 @@
-![Ну походу я тупой и не загрузил avatar(((](avatar.png)
+<!--START_SECTION:update_image-->
+<!--END_SECTION:update_image-->
 
 ***
 # ***Contact*** ***details***
