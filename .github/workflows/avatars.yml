@@ -47,7 +47,7 @@ jobs:
                 ImageIO.write(ImageIO.read(new File(args[0])), "png", new File(args[1]));
               }
             }
-            JAVA
+          JAVA
             java "$RUNNER_TEMP/ToPng.java" "$source" ../banner/current.png
           fi
           cd ../banner
