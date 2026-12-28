@@ -39,7 +39,16 @@ jobs:
           if [[ "$source" == avatar.png ]]; then
             cp "$source" ../banner/current.png
           else
-            convert "$source" -strip PNG24:../banner/current.png
+            cat > "$RUNNER_TEMP/ToPng.java" <<'JAVA'
+            import java.io.File;
+            import javax.imageio.ImageIO;
+            class ToPng {
+              public static void main(String[] args) throws Exception {
+                ImageIO.write(ImageIO.read(new File(args[0])), "png", new File(args[1]));
+              }
+            }
+            JAVA
+            java "$RUNNER_TEMP/ToPng.java" "$source" ../banner/current.png
           fi
           cd ../banner
           echo "$index" > index.txt
