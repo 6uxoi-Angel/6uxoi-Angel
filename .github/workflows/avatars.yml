@@ -1,0 +1,48 @@
+name: Rotate profile banner
+on:
+  schedule:
+    - cron: '4,14,24,34,44,54 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/avatars.yml']
+
+permissions:
+  contents: write
+concurrency: profile-avatars
+
+jobs:
+  rotate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish next image
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(avatar.png avatar2.jpg avatar3.jpg avatar4.jpg avatar5.jpg)
+          index=0
+          if git ls-remote --exit-code origin refs/heads/avatars; then
+            git fetch --depth=1 origin refs/heads/avatars
+            previous=$(git show FETCH_HEAD:index.txt)
+            [[ "$previous" =~ ^[0-4]$ ]]
+            index=$(( (previous + 1) % 5 ))
+            git worktree add --detach ../banner FETCH_HEAD
+          else
+            [[ $? == 2 ]]
+            git worktree add --detach ../banner HEAD
+            git -C ../banner switch --orphan avatars
+          fi
+          source=${files[$index]}
+          if [[ "$source" == avatar.png ]]; then
+            cp "$source" ../banner/current.png
+          else
+            convert "$source" -strip PNG24:../banner/current.png
+          fi
+          cd ../banner
+          echo "$index" > index.txt
+          git add current.png index.txt
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Display $source"
+          git push origin HEAD:refs/heads/avatars
