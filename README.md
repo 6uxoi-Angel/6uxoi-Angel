@@ -1,4 +1,4 @@
-![6uxoi-Angel](./avatars.gif)
+![6uxoi-Angel](https://raw.githubusercontent.com/6uxoi-Angel/6uxoi-Angel/avatars/current.png)
 
 <p align="center">
   <a href="https://6uxoi-angel.github.io/Bio-6yxoi_Angel/">Обо мне</a> ·
